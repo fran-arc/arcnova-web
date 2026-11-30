@@ -199,6 +199,11 @@ legend{font-size:var(--text-sm);font-weight:600;color:var(--navy);margin-bottom:
 .form-note{font-size:var(--text-xs);color:var(--graf)}
 .form-msg{font-size:var(--text-sm);font-weight:600;color:var(--teal);min-height:1.2em}
 .form-msg.err{color:#B42318}
+.form-ok{background:var(--white);color:var(--ink);border-radius:var(--r-lg);padding:clamp(2rem,4vw,3.25rem);display:grid;justify-items:start;gap:1rem;align-content:center;outline:none}
+.form-ok[hidden],form[hidden]{display:none}
+.form-ok .ok-ic{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--teal);color:var(--white)}
+.form-ok h3{font-size:clamp(1.5rem,1.2rem + 1vw,2rem);font-weight:700;color:var(--navy);margin:0}
+.form-ok p{color:var(--graf);max-width:42ch;margin:0}
 
 /* footer */
 .site-footer{background:var(--navy);color:var(--grey);border-top:1px solid var(--line-dark);padding-block:2.5rem}

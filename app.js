@@ -59,13 +59,19 @@
           body: JSON.stringify(data)
         });
         if (!r.ok) throw new Error(r.status);
-        f.reset(); msg.textContent = 'Gracias, ' + name + '. Hemos recibido tu mensaje y te responderemos pronto.';
+        f.reset(); msg.textContent = '';
+        const ok = document.getElementById('form-ok');
+        document.getElementById('form-ok-txt').textContent = 'Gracias, ' + name + '. Hemos recibido tu mensaje y nos pondremos en contacto contigo lo antes posible.';
+        f.hidden = true; ok.hidden = false; ok.focus();
       } catch (err) {
         const body = `Nombre: ${name}\nEmpresa: ${data.empresa}\nCorreo: ${email}\nInterés: ${ints}\n\n${data.mensaje}`;
         msg.className = 'form-msg err';
         msg.innerHTML = 'No se ha podido enviar. Escríbenos directamente a <a href="mailto:info@arcnova.es?subject=' +
           encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body) + '">info@arcnova.es</a>.';
       } finally { btnS.disabled = false; }
+    });
+    document.getElementById('form-again').addEventListener('click', () => {
+      document.getElementById('form-ok').hidden = true; f.hidden = false; f.nombre.focus();
     });
   }
 })();
