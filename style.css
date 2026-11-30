@@ -289,3 +289,7 @@ legend{font-size:var(--text-sm);font-weight:600;color:var(--navy);margin-bottom:
 .about-photo{max-width:220px}
 .sig small{display:block}
 @media (max-width:900px){.about-photo{max-width:180px}}
+.svc.wide{grid-column:1/-1;display:grid;grid-template-columns:1.1fr 1fr;gap:1rem 3rem;align-items:center}
+.svc.wide p{max-width:46ch}
+.svc.wide ul{margin-top:0;grid-template-columns:1fr 1fr;gap:.75rem 1.5rem}
+@media (max-width:900px){.svc.wide{grid-template-columns:1fr}.svc.wide ul{grid-template-columns:1fr}}
