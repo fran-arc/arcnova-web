@@ -33,18 +33,39 @@
 
   function setupForm() {
     const f = document.getElementById('form'), msg = document.getElementById('form-msg');
-    f.addEventListener('submit', e => {
+    const btnS = f.querySelector('button[type=submit]');
+    f.addEventListener('submit', async e => {
       e.preventDefault();
       const name = f.nombre.value.trim(), email = f.email.value.trim();
       if (!name || !/^\S+@\S+\.\S+$/.test(email)) {
         msg.className = 'form-msg err'; msg.textContent = 'Revisa tu nombre y tu correo electrónico.';
         (!name ? f.nombre : f.email).focus(); return;
       }
+      if (!f.privacidad.checked) {
+        msg.className = 'form-msg err'; msg.textContent = 'Necesitamos que aceptes la política de privacidad para responderte.';
+        f.privacidad.focus(); return;
+      }
+      if (f._honey.value) return;
       const ints = [...f.querySelectorAll('input[name=interes]:checked')].map(c => c.value).join(', ') || 'Sin especificar';
-      const body = `Nombre: ${name}\nEmpresa: ${f.empresa.value.trim() || '-'}\nCorreo: ${email}\nInterés: ${ints}\n\n${f.mensaje.value.trim()}`;
-      const href = `mailto:francisco@arcnova.es?subject=${encodeURIComponent('Consulta desde la web · ' + name)}&body=${encodeURIComponent(body)}`;
-      msg.className = 'form-msg'; msg.textContent = 'Abriendo tu correo con el mensaje preparado…';
-      window.open(href, '_blank') || (location.href = href);
+      const data = {
+        _subject: 'Consulta desde la web · ' + name, _template: 'table', _captcha: 'false',
+        nombre: name, empresa: f.empresa.value.trim() || '-', email, interes: ints,
+        mensaje: f.mensaje.value.trim() || '-', privacidad: 'Aceptada'
+      };
+      btnS.disabled = true; msg.className = 'form-msg'; msg.textContent = 'Enviando…';
+      try {
+        const r = await fetch('https://formsubmit.co/ajax/info@arcnova.es', {
+          method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!r.ok) throw new Error(r.status);
+        f.reset(); msg.textContent = 'Gracias, ' + name + '. Hemos recibido tu mensaje y te responderemos pronto.';
+      } catch (err) {
+        const body = `Nombre: ${name}\nEmpresa: ${data.empresa}\nCorreo: ${email}\nInterés: ${ints}\n\n${data.mensaje}`;
+        msg.className = 'form-msg err';
+        msg.innerHTML = 'No se ha podido enviar. Escríbenos directamente a <a href="mailto:info@arcnova.es?subject=' +
+          encodeURIComponent(data._subject) + '&body=' + encodeURIComponent(body) + '">info@arcnova.es</a>.';
+      } finally { btnS.disabled = false; }
     });
   }
 })();
