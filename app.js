@@ -48,7 +48,7 @@
       if (f._honey.value) return;
       const ints = [...f.querySelectorAll('input[name=interes]:checked')].map(c => c.value).join(', ') || 'Sin especificar';
       const data = {
-        _subject: 'Consulta desde la web · ' + name, _template: 'table', _captcha: 'false',
+        _subject: 'Consulta desde la web: ' + name, _template: 'table', _captcha: 'false',
         nombre: name, empresa: f.empresa.value.trim() || '-', email, interes: ints,
         mensaje: f.mensaje.value.trim() || '-', privacidad: 'Aceptada'
       };
